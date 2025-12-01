@@ -2,254 +2,229 @@
 import "../styles/projects.css"
 ---
 
-<script>
-if (typeof window !== "undefined") {
-  window.addEventListener("DOMContentLoaded", () => {
-    /*--------------------
-    Vars
-    --------------------*/
-    let active = 0;
+<div class="projects-section">
+  <div class="projects-header">
+    <button class="projects-tab projects-tab--active" data-view="projects">
+      Projects
+    </button>
+    <button class="projects-tab" data-view="archive">
+      Archive
+    </button>
+  </div>
 
-    /*--------------------
-    Get Z
-    --------------------*/
-    const getZindex = (array: any, index: number) =>
-      array.map((_, i) =>
-        index === i ? array.length : array.length - Math.abs(index - i)
-      );
-
-    /*--------------------
-    Items
-    --------------------*/
-    const $items = document.querySelectorAll(
-      ".carousel-item"
-    ) as NodeListOf<HTMLElement>;
-
-    if ($items.length === 0) return;
-
-    const displayItems = (item: HTMLElement, index: number, activeIndex: number) => {
-      // Keep CSS in sync with the actual number of items so we can add/remove freely
-      item.style.setProperty("--items", $items.length.toString());
-      const zIndex = getZindex(Array.from($items), activeIndex)[index];
-      item.style.setProperty("--zIndex", zIndex.toString());
-      item.style.setProperty(
-        "--active",
-        ((index - activeIndex) / $items.length).toString()
-      );
-    };
-
-    const syncActiveClass = () => {
-      $items.forEach((item, index) => {
-        if (index === active) {
-          item.classList.add("activei");
-        } else {
-          item.classList.remove("activei");
-        }
-      });
-    };
-
-    /*--------------------
-    Animate
-    --------------------*/
-    const animate = () => {
-      // Clamp active index to valid range
-      active = Math.max(0, Math.min(active, $items.length - 1));
-      $items.forEach((item, index) => displayItems(item, index, active));
-      const header1 = document.querySelector(
-        ".carousel-header"
-      ) as HTMLElement | null;
-      const header2 = document.querySelector(
-        ".carousel-header2"
-      ) as HTMLElement | null;
-
-      if (!header1 || !header2) return;
-
-      if (active < 3) {
-        header2.style.opacity = "0.5";
-        header1.style.opacity = "1";
-        header2.style.fontSize = "2.9vw";
-        header1.style.fontSize = "3.9vw";
-      } else {
-        header2.style.opacity = "1";
-        header1.style.opacity = "0.5";
-        header1.style.fontSize = "2.9vw";
-        header2.style.fontSize = "3.9vw";
-      }
-      syncActiveClass();
-    };
-
-    animate();
-
-    // Click handling for items to toggle "activei" and re-run layout
-    $items.forEach((item, i) => {
-      item.addEventListener("click", () => {
-        active = i;
-        animate();
-      });
-    });
-
-    const header1 = document.querySelector(
-      ".carousel-header"
-    ) as HTMLElement | null;
-    const header2 = document.querySelector(
-      ".carousel-header2"
-    ) as HTMLElement | null;
-
-    if (header1 && header2) {
-      // Handle click on header1 to show item1
-      header1.addEventListener("click", () => {
-        const item1 = document.querySelector("#item1") as HTMLElement | null;
-        if (!item1) return;
-        const itemIndex = Array.from($items).indexOf(item1);
-        if (itemIndex === -1) return;
-
-        active = itemIndex;
-        animate();
-      });
-
-      // Handle click on header2 to show item3 (or any desired item)
-      header2.addEventListener("click", () => {
-        const item3 = document.querySelector("#item3") as HTMLElement | null;
-        if (!item3) return;
-        const itemIndex = Array.from($items).indexOf(item3);
-        if (itemIndex === -1) return;
-
-        active = itemIndex;
-        animate();
-      });
-    }
-  });
-}
-
-
-    </script>
-    
-<!-- <div class="carousel-container"> -->
-    
-<div class="carousel">
-    <div class="carousel-header">
-        Projects
-      </div>
-    <div class="carousel-header2">
-        Archive
-    </div>
-	<div class="carousel-item" id = "item1">
-		<div class="carousel-box">
-			<div class="title">Transfer Oracle</div>
-			<div class="img">
-      <img src="/T.png" alt="MineCrate" width="85%" height="85%"/></div>
-        <div class="info">Developing an unsupervised ML system recommending football player replacements using clustering and similarity analysis.<br>
-          ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ 
-          ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ 
-          </div>
-          <div class="carousel-links">
-            <a href="https://github.com/HaneefT/Transfer-Oracle" target = "_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="white" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59c.4.07.55-.17.55-.38c0-.19-.01-.82-.01-1.49c-2.01.37-2.53-.49-2.69-.94c-.09-.23-.48-.94-.82-1.13c-.28-.15-.68-.52-.01-.53c.63-.01 1.08.58 1.23.82c.72 1.21 1.87.87 2.33.66c.07-.52.28-.87.51-1.07c-1.78-.2-3.64-.89-3.64-3.95c0-.87.31-1.59.82-2.15c-.08-.2-.36-1.02.08-2.12c0 0 .67-.21 2.2.82c.64-.18 1.32-.27 2-.27c.68 0 1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82c.44 1.1.16 1.92.08 2.12c.51.56.82 1.27.82 2.15c0 3.07-1.87 3.75-3.65 3.95c.29.25.54.73.54 1.48c0 1.07-.01 1.93-.01 2.2c0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> </a>
-          </div>
+  <div class="projects-view projects-view--active" data-view="projects">
+    <div class="projects-grid">
+      <article class="project-card">
+        <div class="project-card-image">
+          <img src="/T.png" alt="Transfer Oracle" />
         </div>
-	</div>
-
-  <div class="carousel-item">
-		<div class="carousel-box">
-			<div class="title">Veritas</div>
-      <div class="img">
-        <img src="/Veritas.png" alt="Veritas" />
-      </div>
-      <div class="info">Building a browser extension that identifies political bias, extracts factual claims, and verifies them using reliable evidence through NLI models.<br>
-        ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ 
-        ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ 
-      </div>
-      <div class="carousel-links">
-        <a href="https://github.com/Veritas-Capstone/TL69---Capstone" target = "_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="white" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59c.4.07.55-.17.55-.38c0-.19-.01-.82-.01-1.49c-2.01.37-2.53-.49-2.69-.94c-.09-.23-.48-.94-.82-1.13c-.28-.15-.68-.52-.01-.53c.63-.01 1.08.58 1.23.82c.72 1.21 1.87.87 2.33.66c.07-.52.28-.87.51-1.07c-1.78-.2-3.64-.89-3.64-3.95c0-.87.31-1.59.82-2.15c-.08-.2-.36-1.02.08-2.12c0 0 .67-.21 2.2.82c.64-.18 1.32-.27 2-.27c.68 0 1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82c.44 1.1.16 1.92.08 2.12c.51.56.82 1.27.82 2.15c0 3.07-1.87 3.75-3.65 3.95c.29.25.54.73.54 1.48c0 1.07-.01 1.93-.01 2.2c0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> </a>
-      </div>
-    </div>
-	</div>
-
-  <div class="carousel-item">
-		<div class="carousel-box">
-			<div class="title">LinOpt Simplex</div>
-			<div class="img">
-      <img src="/linopt.png" alt="Linopt" width="55%" height="57%" /></div>
-        <div class="info">Developed a matrix manipulation and optimization tool that performs row operations to enable row reductions and manual pivoting using python.<br>
-          ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ 
-          ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ 
+        <div class="project-card-content">
+          <div class="project-card-header">
+            <h3 class="project-card-title">Transfer Oracle</h3>
+            <div class="project-card-links">
+              <a href="https://github.com/HaneefT/Transfer-Oracle" target="_blank" aria-label="Transfer Oracle GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+                  <path
+                    fill="currentColor"
+                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59c.4.07.55-.17.55-.38c0-.19-.01-.82-.01-1.49c-2.01.37-2.53-.49-2.69-.94c-.09-.23-.48-.94-.82-1.13c-.28-.15-.68-.52-.01-.53c.63-.01 1.08.58 1.23.82c.72 1.21 1.87.87 2.33.66c.07-.52.28-.87.51-1.07c-1.78-.2-3.64-.89-3.64-3.95c0-.87.31-1.59.82-2.15c-.08-.2-.36-1.02.08-2.12c0 0 .67-.21 2.2.82c.64-.18 1.32-.27 2-.27c.68 0 1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82c.44 1.1.16 1.92.08 2.12c.51.56.82 1.27.82 2.15c0 3.07-1.87 3.75-3.65 3.95c.29.25.54.73.54 1.48c0 1.07-.01 1.93-.01 2.2c0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+                  />
+                </svg>
+              </a>
+            </div>
           </div>
-          <div class="carousel-links">
-            <a href="https://github.com/HaneefT/Lin-Opt-SIMPLEX" target = "_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="white" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59c.4.07.55-.17.55-.38c0-.19-.01-.82-.01-1.49c-2.01.37-2.53-.49-2.69-.94c-.09-.23-.48-.94-.82-1.13c-.28-.15-.68-.52-.01-.53c.63-.01 1.08.58 1.23.82c.72 1.21 1.87.87 2.33.66c.07-.52.28-.87.51-1.07c-1.78-.2-3.64-.89-3.64-3.95c0-.87.31-1.59.82-2.15c-.08-.2-.36-1.02.08-2.12c0 0 .67-.21 2.2.82c.64-.18 1.32-.27 2-.27c.68 0 1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82c.44 1.1.16 1.92.08 2.12c.51.56.82 1.27.82 2.15c0 3.07-1.87 3.75-3.65 3.95c.29.25.54.73.54 1.48c0 1.07-.01 1.93-.01 2.2c0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> </a>
-          </div>
+          <p class="project-card-text">
+            Unsupervised ML system recommending football player replacements using clustering
+            and similarity analysis.
+          </p>
         </div>
-	</div>
+      </article>
 
-	<div class="carousel-item">
-    <div class="carousel-box">
-      <div class="title">TitanQuest</div>
-      <div class="img">
-        <img src="/astro.png" alt="astro" width="65%" height="55%" />
-      </div>
-      <div class="info">
-        A space exploration game made using GameMaker, submitted to the NASA Space Apps.<br>
-        ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ 
-        ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ 
-      </div>
-      <div class="carousel-links">
-        <a href="https://3023-titan-city-website.vercel.app/" target = "_blank">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path fill="white" d="M10.682 3.536a1.803 1.803 0 0 0-1.15.145a9.336 9.336 0 0 0-.221.114c-.25.133-.515.205-.776.205H7.46c-.262 0-.527-.072-.776-.205a10 10 0 0 0-.221-.114a1.803 1.803 0 0 0-1.15-.145l-.826.158a1.996 1.996 0 0 0-1.403 1.053c-.957 1.876-1.68 3.413-1.96 4.723c-.288 1.352-.112 2.509.754 3.563c.575.7 1.563.558 2.077-.025c.396-.45.847-.97 1.287-1.482A1.507 1.507 0 0 1 6.384 11H9.61c.439 0 .856.192 1.143.526c.44.512.89 1.033 1.286 1.482c.514.583 1.502.724 2.077.025c.867-1.054 1.042-2.211.754-3.563c-.279-1.31-1.002-2.847-1.96-4.723a1.996 1.996 0 0 0-1.402-1.053l-.826-.158ZM8 7.5A.75.75 0 1 1 8 6a.75.75 0 0 1 0 1.5Z"/></svg>          </a>
-      </div>
+      <article class="project-card">
+        <div class="project-card-image">
+          <img src="/Veritas.png" alt="Veritas" />
+        </div>
+        <div class="project-card-content">
+          <div class="project-card-header">
+            <h3 class="project-card-title">Veritas</h3>
+            <div class="project-card-links">
+              <a href="https://github.com/Veritas-Capstone/TL69---Capstone" target="_blank" aria-label="Veritas GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+                  <path
+                    fill="currentColor"
+                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59c.4.07.55-.17.55-.38c0-.19-.01-.82-.01-1.49c-2.01.37-2.53-.49-2.69-.94c-.09-.23-.48-.94-.82-1.13c-.28-.15-.68-.52-.01-.53c.63-.01 1.08.58 1.23.82c.72 1.21 1.87.87 2.33.66c.07-.52.28-.87.51-1.07c-1.78-.2-3.64-.89-3.64-3.95c0-.87.31-1.59.82-2.15c-.08-.2-.36-1.02.08-2.12c0 0 .67-.21 2.2.82c.64-.18 1.32-.27 2-.27c.68 0 1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82c.44 1.1.16 1.92.08 2.12c.51.56.82 1.27.82 2.15c0 3.07-1.87 3.75-3.65 3.95c.29.25.54.73.54 1.48c0 1.07-.01 1.93-.01 2.2c0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <p class="project-card-text">
+            Browser extension that detects political bias, extracts factual claims, and verifies
+            them with NLI-based evidence.
+          </p>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card-image">
+          <img src="/linopt.png" alt="LinOpt Simplex" />
+        </div>
+        <div class="project-card-content">
+          <div class="project-card-header">
+            <h3 class="project-card-title">LinOpt Simplex</h3>
+            <div class="project-card-links">
+              <a href="https://github.com/HaneefT/Lin-Opt-SIMPLEX" target="_blank" aria-label="LinOpt Simplex GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+                  <path
+                    fill="currentColor"
+                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59c.4.07.55-.17.55-.38c0-.19-.01-.82-.01-1.49c-2.01.37-2.53-.49-2.69-.94c-.09-.23-.48-.94-.82-1.13c-.28-.15-.68-.52-.01-.53c.63-.01 1.08.58 1.23.82c.72 1.21 1.87.87 2.33.66c.07-.52.28-.87.51-1.07c-1.78-.2-3.64-.89-3.64-3.95c0-.87.31-1.59.82-2.15c-.08-.2-.36-1.02.08-2.12c0 0 .67-.21 2.2.82c.64-.18 1.32-.27 2-.27c.68 0 1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82c.44 1.1.16 1.92.08 2.12c.51.56.82 1.27.82 2.15c0 3.07-1.87 3.75-3.65 3.95c.29.25.54.73.54 1.48c0 1.07-.01 1.93-.01 2.2c0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <p class="project-card-text">
+            Matrix manipulation and optimization tool for row operations, reductions, and manual
+            pivoting in Python.
+          </p>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card-image">
+          <img src="/astro.png" alt="TitanQuest" />
+        </div>
+        <div class="project-card-content">
+          <div class="project-card-header">
+            <h3 class="project-card-title">TitanQuest</h3>
+            <div class="project-card-links">
+              <a href="https://3023-titan-city-website.vercel.app/" target="_blank" aria-label="TitanQuest site">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+                  <path
+                    fill="currentColor"
+                    d="M10.682 3.536a1.803 1.803 0 0 0-1.15.145a9.336 9.336 0 0 0-.221.114c-.25.133-.515.205-.776.205H7.46c-.262 0-.527-.072-.776-.205a10 10 0 0 0-.221-.114a1.803 1.803 0 0 0-1.15-.145l-.826.158a1.996 1.996 0 0 0-1.403 1.053c-.957 1.876-1.68 3.413-1.96 4.723c-.288 1.352-.112 2.509.754 3.563c.575.7 1.563.558 2.077-.025c.396-.45.847-.97 1.287-1.482A1.507 1.507 0 0 1 6.384 11H9.61c.439 0 .856.192 1.143.526c.44.512.89 1.033 1.286 1.482c.514.583 1.502.724 2.077.025c.867-1.054 1.042-2.211.754-3.563c-.279-1.31-1.002-2.847-1.96-4.723a1.996 1.996 0 0 0-1.402-1.053l-.826-.158ZM8 7.5A.75.75 0 1 1 8 6a.75.75 0 0 1 0 1.5Z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <p class="project-card-text">
+            Space exploration game built in GameMaker and submitted to NASA Space Apps.
+          </p>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card-image">
+          <img src="/T__3_-removebg-preview.png" alt="Source code" />
+        </div>
+        <div class="project-card-content">
+          <div class="project-card-header">
+            <h3 class="project-card-title">Source Code</h3>
+            <div class="project-card-links">
+              <a href="https://github.com/HaneefT/Website" target="_blank" aria-label="Website GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+                  <path
+                    fill="currentColor"
+                    d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59c.4.07.55-.17.55-.38c0-.19-.01-.82-.01-1.49c-2.01.37-2.53-.49-2.69-.94c-.09-.23-.48-.94-.82-1.13c-.28-.15-.68-.52-.01-.53c.63-.01 1.08.58 1.23.82c.72 1.21 1.87.87 2.33.66c.07-.52.28-.87.51-1.07c-1.78-.2-3.64-.89-3.64-3.95c0-.87.31-1.59.82-2.15c-.08-.2-.36-1.02.08-2.12c0 0 .67-.21 2.2.82c.64-.18 1.32-.27 2-.27c.68 0 1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82c.44 1.1.16 1.92.08 2.12c.51.56.82 1.27.82 2.15c0 3.07-1.87 3.75-3.65 3.95c.29.25.54.73.54 1.48c0 1.07-.01 1.93-.01 2.2c0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <p class="project-card-text">
+            The codebase for this website, built with HTML, CSS, React, and JavaScript.
+          </p>
+        </div>
+      </article>
     </div>
   </div>
-  
 
-	<div class="carousel-item">
-		<div class="carousel-box">
-			<div class="title">Source Code</div>
-      <div class="img">
-        <img src="/T__3_-removebg-preview.png" alt="Source Code" />
-      </div>
-        <div class="info">
-        Access the source code for this website, made with HTML, CSS, React and JS.<br> 
-        ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ 
-        ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ 
+  <div class="projects-view" data-view="archive">
+    <div class="projects-grid projects-grid--archive">
+      <article class="project-card project-card--archive">
+        <div class="project-card-image">
+          <img src="/T__4_-removebg-preview.png" alt="Socrates' Apology" />
         </div>
-        <div class="carousel-links">
-          <a href="https://github.com/HaneefT/Website" target = "_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="white" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59c.4.07.55-.17.55-.38c0-.19-.01-.82-.01-1.49c-2.01.37-2.53-.49-2.69-.94c-.09-.23-.48-.94-.82-1.13c-.28-.15-.68-.52-.01-.53c.63-.01 1.08.58 1.23.82c.72 1.21 1.87.87 2.33.66c.07-.52.28-.87.51-1.07c-1.78-.2-3.64-.89-3.64-3.95c0-.87.31-1.59.82-2.15c-.08-.2-.36-1.02.08-2.12c0 0 .67-.21 2.2.82c.64-.18 1.32-.27 2-.27c.68 0 1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82c.44 1.1.16 1.92.08 2.12c.51.56.82 1.27.82 2.15c0 3.07-1.87 3.75-3.65 3.95c.29.25.54.73.54 1.48c0 1.07-.01 1.93-.01 2.2c0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> </a>
+        <div class="project-card-content">
+          <div class="project-card-header">
+            <h3 class="project-card-title">Socrates' Apology</h3>
+            <div class="project-card-links">
+              <a href="/Essay 1.pdf" target="_blank" aria-label="Socrates' Apology essay PDF">
+                <svg
+                  class="project-card-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 20 18"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M10 16.5c0-1-8-2.7-9-2V1.8c1-1 9 .707 9 1.706M10 16.5V3.506M10 16.5c0-1 8-2.7 9-2V1.8c-1-1-9 .707-9 1.706"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <p class="project-card-text">
+            Essay arguing that Socrates was right to uphold his legal obligation to justice.
+          </p>
         </div>
-		</div>
-	</div>
+      </article>
 
-	<div class="carousel-item" id = "item3">
-		<div class="carousel-box">
-			<div class="title">Socrates' Apology</div>
-      <div class="img">
-        <img src="/T__4_-removebg-preview.png" alt="Source Code" />
-      </div>
-      <div class="info">An essay with a thesis wherein I argue that Socrates was right to uphold his legal obligation to justice.<br> 
-        ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ 
-        ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎</div>
-        <div class="carousel-links">
-          <a href="/Essay 1.pdf" target = "_blank"><svg class="text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 18">
-            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 16.5c0-1-8-2.7-9-2V1.8c1-1 9 .707 9 1.706M10 16.5V3.506M10 16.5c0-1 8-2.7 9-2V1.8c-1-1-9 .707-9 1.706"/>
-          </svg></a>
+      <article class="project-card project-card--archive">
+        <div class="project-card-image">
+          <img src="/T__5_-removebg-preview.png" alt="Nicomachean Ethics" />
         </div>
-      </div>
-	</div>
-
-	<div class="carousel-item">
-		<div class="carousel-box">
-			<div class="title">Nicomachean Ethics</div>
-      <div class="img">
-        <img src="/T__5_-removebg-preview.png" alt="Source Code" />
-      </div>
-      <div class="info">An essay with a thesis wherein I assert that Aristotle's function argument is logically sound.<br> 
-        ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ 
-        ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ </div>
-        <div class="carousel-links">
-          <a href="/Essay 2.pdf" target = "_blank"><svg class="text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 18">
-            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 16.5c0-1-8-2.7-9-2V1.8c1-1 9 .707 9 1.706M10 16.5V3.506M10 16.5c0-1 8-2.7 9-2V1.8c-1-1-9 .707-9 1.706"/>
-          </svg></a>
+        <div class="project-card-content">
+          <div class="project-card-header">
+            <h3 class="project-card-title">Nicomachean Ethics</h3>
+            <div class="project-card-links">
+              <a href="/Essay 2.pdf" target="_blank" aria-label="Nicomachean Ethics essay PDF">
+                <svg
+                  class="project-card-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 20 18"
+                >
+                  <path
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M10 16.5c0-1-8-2.7-9-2V1.8c1-1 9 .707 9 1.706M10 16.5V3.506M10 16.5c0-1 8-2.7 9-2V1.8c-1-1-9 .707-9 1.706"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <p class="project-card-text">
+            Essay defending the logical soundness of Aristotle's function argument.
+          </p>
         </div>
-      </div>
-	</div>
+      </article>
+    </div>
+  </div>
 </div>
 
-<div class="layout">
-	<div class="box">The Dark Knight<br />Frozen<br />Incendies<br />About Time</div>
-</div>
+<script>
+  if (typeof window !== "undefined") {
+    window.addEventListener("DOMContentLoaded", () => {
+      const tabs = document.querySelectorAll<HTMLButtonElement>(".projects-tab");
+      const views = document.querySelectorAll<HTMLElement>(".projects-view");
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const target = tab.dataset.view;
+          if (!target) return;
+
+          tabs.forEach((t) => t.classList.toggle("projects-tab--active", t === tab));
+          views.forEach((view) =>
+            view.classList.toggle("projects-view--active", view.dataset.view === target)
+          );
+        });
+      });
+    });
+  }
+</script>
