@@ -44,9 +44,12 @@
     cursor: grabbing;
     }
   .carousel-item {
+    /* Default number of items; JS will override this dynamically
+       so you can add/remove items without breaking opacity math. */
     --items: 4;
     --width: clamp(20vw, 30vw, 40vw);
     --height: clamp(20vh, 40vw, 80vh);
+    /* Position/rotation tuned for the original design */
     --x: calc(var(--active) * 400%);
     --y: calc(var(--active) * 100%);
     --rot: calc(var(--active) * 120deg);

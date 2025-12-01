@@ -3,125 +3,123 @@ import "../styles/projects.css"
 ---
 
 <script>
-/*--------------------
-Vars
---------------------*/
-let progress = 50;
-let active = 0;
+if (typeof window !== "undefined") {
+  window.addEventListener("DOMContentLoaded", () => {
+    /*--------------------
+    Vars
+    --------------------*/
+    let active = 0;
 
-/*--------------------
-Get Z
---------------------*/
-const getZindex = (array: any, index: number) => array.map((_, i) => (index === i) ? array.length : array.length - Math.abs(index - i));
+    /*--------------------
+    Get Z
+    --------------------*/
+    const getZindex = (array: any, index: number) =>
+      array.map((_, i) =>
+        index === i ? array.length : array.length - Math.abs(index - i)
+      );
 
-/*--------------------
-Items
---------------------*/
-const $items = document.querySelectorAll('.carousel-item');
+    /*--------------------
+    Items
+    --------------------*/
+    const $items = document.querySelectorAll(
+      ".carousel-item"
+    ) as NodeListOf<HTMLElement>;
 
-const displayItems = (item, index: number, active: number) => {
-  const zIndex = getZindex([...$items], active)[index];
-  item.style.setProperty('--zIndex', zIndex);
-  item.style.setProperty('--active', ((index - active) / $items.length).toString());
-};
+    if ($items.length === 0) return;
 
-/*--------------------
-Animate
---------------------*/
-const animate = () => {
-  progress = Math.max(0, Math.min(progress, 100));
-  active = Math.floor(progress / 100 * ($items.length - 1));
+    const displayItems = (item: HTMLElement, index: number, activeIndex: number) => {
+      // Keep CSS in sync with the actual number of items so we can add/remove freely
+      item.style.setProperty("--items", $items.length.toString());
+      const zIndex = getZindex(Array.from($items), activeIndex)[index];
+      item.style.setProperty("--zIndex", zIndex.toString());
+      item.style.setProperty(
+        "--active",
+        ((index - activeIndex) / $items.length).toString()
+      );
+    };
 
-  $items.forEach((item, index) => displayItems(item, index, active));
-  const header1 = document.querySelector('.carousel-header') as HTMLElement;
-  const header2 = document.querySelector('.carousel-header2') as HTMLElement;
-  const $header1 = document.querySelector('.carousel-header');
-const $header2 = document.querySelector('.carousel-header2');
-  if (active < 3) {
-    header2.style.opacity = '0.5';
-    header1.style.opacity = '1';
-    header2.style.fontSize = '2.9vw';
-    header1.style.fontSize = '3.9vw';
+    const syncActiveClass = () => {
+      $items.forEach((item, index) => {
+        if (index === active) {
+          item.classList.add("activei");
+        } else {
+          item.classList.remove("activei");
+        }
+      });
+    };
 
-  } else {
-    header2.style.opacity = '1';
-    header1.style.opacity = '0.5';
-    header1.style.fontSize = '2.9vw';
-    header2.style.fontSize = '3.9vw';
+    /*--------------------
+    Animate
+    --------------------*/
+    const animate = () => {
+      // Clamp active index to valid range
+      active = Math.max(0, Math.min(active, $items.length - 1));
+      $items.forEach((item, index) => displayItems(item, index, active));
+      const header1 = document.querySelector(
+        ".carousel-header"
+      ) as HTMLElement | null;
+      const header2 = document.querySelector(
+        ".carousel-header2"
+      ) as HTMLElement | null;
 
+      if (!header1 || !header2) return;
 
-  }
-};
-animate();
+      if (active < 3) {
+        header2.style.opacity = "0.5";
+        header1.style.opacity = "1";
+        header2.style.fontSize = "2.9vw";
+        header1.style.fontSize = "3.9vw";
+      } else {
+        header2.style.opacity = "1";
+        header1.style.opacity = "0.5";
+        header1.style.fontSize = "2.9vw";
+        header2.style.fontSize = "3.9vw";
+      }
+      syncActiveClass();
+    };
 
-const $carouselItems = document.querySelectorAll('.carousel-item');
+    animate();
 
-$carouselItems.forEach((item, i) => {
-  // item.addEventListener('mouseenter', () => {
-  //   const bottomText = item.querySelector('.info') as HTMLElement;
-  //   const Title = item.querySelector('.title') as HTMLElement;
-  //   bottomText!.style.opacity = '1';
-  // });
-  
-  // item.addEventListener('mouseleave', () => {
-  //   const bottomText = item.querySelector('.info') as HTMLElement;
-  //   const Title = item.querySelector('.title') as HTMLElement;
-  //   bottomText!.style.opacity = '0';
-  // });
-
-  item.addEventListener('click', () => {
-    // Remove the 'active' class from all items
-    $carouselItems.forEach(item => {
-      item.classList.remove('activei');
+    // Click handling for items to toggle "activei" and re-run layout
+    $items.forEach((item, i) => {
+      item.addEventListener("click", () => {
+        active = i;
+        animate();
+      });
     });
 
-    // Add the 'active' class to the clicked item
-    item.classList.add('activei');
+    const header1 = document.querySelector(
+      ".carousel-header"
+    ) as HTMLElement | null;
+    const header2 = document.querySelector(
+      ".carousel-header2"
+    ) as HTMLElement | null;
+
+    if (header1 && header2) {
+      // Handle click on header1 to show item1
+      header1.addEventListener("click", () => {
+        const item1 = document.querySelector("#item1") as HTMLElement | null;
+        if (!item1) return;
+        const itemIndex = Array.from($items).indexOf(item1);
+        if (itemIndex === -1) return;
+
+        active = itemIndex;
+        animate();
+      });
+
+      // Handle click on header2 to show item3 (or any desired item)
+      header2.addEventListener("click", () => {
+        const item3 = document.querySelector("#item3") as HTMLElement | null;
+        if (!item3) return;
+        const itemIndex = Array.from($items).indexOf(item3);
+        if (itemIndex === -1) return;
+
+        active = itemIndex;
+        animate();
+      });
+    }
   });
-});
-
-const $header1 = document.querySelector('.carousel-header');
-const $header2 = document.querySelector('.carousel-header2');
-
-// Function to remove "activei" class from all items
-function removeActiveClassFromItems() {
-    $items.forEach(item => item.classList.remove('activei'));
 }
-
-// Handle click on header1 to show item1
-$header1!.addEventListener('click', () => {
-  const item1 = document.querySelector('#item1') as HTMLElement;
-  const itemIndex = Array.from($items).indexOf(item1);
-
-  removeActiveClassFromItems(); // Remove class from all items
-  item1.classList.add('activei');
-  progress = (itemIndex / ($items.length - 1)) * 100;
-  animate();
-});
-
-// Handle click on header2 to show item3 (or any desired item)
-$header2!.addEventListener('click', () => {
-  const item3 = document.querySelector('#item3') as HTMLElement;
-  const itemIndex = Array.from($items).indexOf(item3);
-
-  removeActiveClassFromItems(); // Remove class from all items
-  item3.classList.add('activei');
-  progress = (itemIndex / ($items.length - 1)) * 100;
-  animate();
-});
-
-
-
-
-/*--------------------
-Click on Items
---------------------*/
-$items.forEach((item, i) => {
-  item.addEventListener('click', () => {
-    progress = (i / ($items.length - 1)) * 100;
-    animate();
-  });
-});
 
 
     </script>
@@ -152,6 +150,22 @@ $items.forEach((item, i) => {
 
   <div class="carousel-item">
 		<div class="carousel-box">
+			<div class="title">Veritas</div>
+      <div class="img">
+        <img src="/Veritas.png" alt="Veritas" />
+      </div>
+      <div class="info">Building a browser extension that identifies political bias, extracts factual claims, and verifies them using reliable evidence through NLI models.<br>
+        ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ 
+        ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ 
+      </div>
+      <div class="carousel-links">
+        <a href="https://github.com/Veritas-Capstone/TL69---Capstone" target = "_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="white" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59c.4.07.55-.17.55-.38c0-.19-.01-.82-.01-1.49c-2.01.37-2.53-.49-2.69-.94c-.09-.23-.48-.94-.82-1.13c-.28-.15-.68-.52-.01-.53c.63-.01 1.08.58 1.23.82c.72 1.21 1.87.87 2.33.66c.07-.52.28-.87.51-1.07c-1.78-.2-3.64-.89-3.64-3.95c0-.87.31-1.59.82-2.15c-.08-.2-.36-1.02.08-2.12c0 0 .67-.21 2.2.82c.64-.18 1.32-.27 2-.27c.68 0 1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82c.44 1.1.16 1.92.08 2.12c.51.56.82 1.27.82 2.15c0 3.07-1.87 3.75-3.65 3.95c.29.25.54.73.54 1.48c0 1.07-.01 1.93-.01 2.2c0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> </a>
+      </div>
+    </div>
+	</div>
+
+  <div class="carousel-item">
+		<div class="carousel-box">
 			<div class="title">LinOpt Simplex</div>
 			<div class="img">
       <img src="/linopt.png" alt="Linopt" width="55%" height="57%" /></div>
@@ -165,7 +179,7 @@ $items.forEach((item, i) => {
         </div>
 	</div>
 
-	<div class="carousel-item activei">
+	<div class="carousel-item">
     <div class="carousel-box">
       <div class="title">TitanQuest</div>
       <div class="img">
