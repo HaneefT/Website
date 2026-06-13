@@ -41,6 +41,33 @@ import "../styles/about2.0.css";
     <h1 class="columntitle">EXPERIENCE.</h1>
     <div class="card">
       <div class="content-box">
+        <h1 class="card-title">City of Hamilton</h1>
+        <h3 class="card-subtitle">
+          <span>Junior AI Analyst / Software Developer</span><span
+            id="hamilton-date"></span>
+        </h3>
+        <p class="card-content">
+          <span class="mobile">Configured IIS hosting on a Windows Server VM, built deployment automation scripts, and contribute to a full-stack internal platform (FastAPI, Node.js, SQL Server).</span>
+          <span class="nm">Configured an IIS-based hosting environment on a Windows Server VM,
+          supporting secure deployment across staging and production for
+          internal web apps. Built deployment automation scripts to package
+          staged content, validate release structure, and promote releases to
+          production. Contributing to a full-stack internal platform with a
+          FastAPI backend, Node.js frontend, and SQL Server database.</span>
+        </p>
+      </div>
+      <div class="icon-box">
+        <span class="icon"
+          ><img
+            src="/COH.jpeg"
+            alt="City of Hamilton"
+            style={{ borderRadius: "7px" }}
+          /></span
+        >
+      </div>
+    </div>
+    <div class="card">
+      <div class="content-box">
         <h1 class="card-title">KORE Solutions</h1>
         <h3 class="card-subtitle">
           <span>Software Developer Intern</span><span id="experience-date"
@@ -83,6 +110,7 @@ import "../styles/about2.0.css";
 
   const experienceDateElement = document.getElementById("experience-date");
   const educationDateElement = document.getElementById("education-date");
+  const hamiltonDateElement = document.getElementById("hamilton-date");
 
   if (currentDate < endDate) {
     experienceDateElement.textContent = `${formatDate(startDate)} - Present`;
@@ -90,6 +118,17 @@ import "../styles/about2.0.css";
     experienceDateElement.textContent = `${formatDate(
       startDate
     )} - ${formatDate(endDate)}`;
+  }
+
+  const hamiltonStartDate = new Date("2026-05-01");
+  const hamiltonEndDate = new Date("2099-01-01");
+
+  if (currentDate < hamiltonEndDate) {
+    hamiltonDateElement.textContent = `${formatDate(hamiltonStartDate)} - Present`;
+  } else {
+    hamiltonDateElement.textContent = `${formatDate(
+      hamiltonStartDate
+    )} - ${formatDate(hamiltonEndDate)}`;
   }
 
   if (currentDate < endEducationDate) {

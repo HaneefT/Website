@@ -7,10 +7,10 @@
 
 .content {
   position: relative;
-  top: 25%;
+  top: 25vh;
   left: 2%;
   /* transform: translate(-50%, -50%); */
-  height: 25%;
+  height: 25vh;
   width: 100%;
   overflow: hidden;
   font-family: jetbrains mono;
@@ -193,14 +193,14 @@
 /* body {  padding: 0px 20px;
 } */
 .container {
-  padding: 50px 0px;
-  height: 30vh;
+  padding: 50px 0px 80px;
+  height: auto;
   display: flex;
   position: relative;
   top: 120px;
   gap: 30px;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
   flex-wrap: wrap;
 }
 .parent {
@@ -212,10 +212,16 @@
 }
 
 .card {
+  position: relative;
   transform-style: preserve-3d;
   background-position: center center;
   width: 100%;
   border-radius: 10px;
+}
+
+/* Stack a second (or more) experience card under the first, in the same column */
+.card2 .card + .card {
+  margin-top: 40px;
 }
 
 .content-box {
@@ -285,7 +291,8 @@
 
 @media (max-width: 910px) {
   .container {
-    height: 30vh;
+    height: auto;
+    padding-bottom: 60px;
     display: flex;
     position: relative;
     top: 90px;
